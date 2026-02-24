@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio | Nicolás Isaak</title>
+
+  <!-- Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#inicio">
+        <span class="brand__dot"></span>
+        <span class="brand__txt">Portfolio</span>
+      </a>
+
+      <nav class="nav">
+        <a class="nav__link is-active" href="#inicio">Home</a>
+        <a class="nav__link" href="#proyectos">Proyectos</a>
+        <a class="nav__link" href="#contacto">Contacto</a>
+        <a class="nav__btn" href="cv.html">CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="section hero">
+      <div class="wrap hero__grid">
+        <div class="hero__left">
+          <div class="pill">
+            <span class="pill__dot"></span>
+            <span>Frontend · UI · Conversión</span>
+          </div>
+
+          <h1 class="h1">
+            Diseño interfaces<br/>
+            <span class="h1__accent">que convierten.</span>
+          </h1>
+
+          <p class="lead">
+            UI clara + frontend sólido para guiar al usuario
+            desde la duda hasta la acción.
+          </p>
+
+          <div class="btnrow">
+            <a class="btn btn--primary" href="#proyectos">Ver proyectos</a>
+            <a class="btn btn--ghost" href="#contacto">Ver contacto</a>
+          </div>
+
+          <div class="chips">
+            <span class="chiplabel">ENFOQUE</span>
+            <span class="chip">Jerarquía</span>
+            <span class="chip">Microcopy</span>
+            <span class="chip">Performance</span>
+          </div>
+        </div>
+
+        <div class="hero__right">
+          <div class="mock">
+            <div class="mock__bar">
+              <span class="dot dot--r"></span>
+              <span class="dot dot--y"></span>
+              <span class="dot dot--g"></span>
+            </div>
+            <div class="mock__body">
+              <div class="line line--lg"></div>
+              <div class="line"></div>
+              <div class="line"></div>
+
+              <div class="actions">
+                <div class="action action--glow"></div>
+                <div class="action action--ghost"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats">
+            <article class="stat">
+              <div class="stat__k">RESULTADO</div>
+              <div class="stat__t">Más claridad</div>
+              <div class="stat__p">y decisiones rápidas</div>
+            </article>
+            <article class="stat">
+              <div class="stat__k">FOCO</div>
+              <div class="stat__t">Menos fricción</div>
+              <div class="stat__p">más intención de contacto</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINI “PORTFOLIO / SOBRE MI” (el bloque que marcaste arriba) -->
+    <section class="section mini">
+      <div class="wrap">
+        <div class="mini__grid">
+          <div class="mini__left">
+            <div class="minihero">
+              <div class="minihero__big">Portfolio</div>
+              <div class="minihero__card">Bienvenido a mi<br/>Portfolio</div>
+              <div class="minihero__tag">Nicolás<br/>Isaak</div>
+            </div>
+
+            <div class="mini__social">
+              <a class="socialbtn" href="#" aria-label="Instagram">
+                <span class="ico">⌁</span> @Nicolas.closing
+              </a>
+              <a class="socialbtn" href="#" aria-label="LinkedIn">
+                <span class="ico">in</span> Nicolas Isaak
+              </a>
+            </div>
+          </div>
+
+          <div class="mini__right">
+            <div class="card">
+              <h3 class="card__title">Sobre mí</h3>
+              <p class="card__p">
+                Tengo 18 años, estudié en ORT y llevo 2 años en closing de ventas
+                para servicios digitales. También hago edición de video y diseño web
+                con foco en conversión.
+              </p>
+              <p class="card__p card__p--muted">
+                Estoy escalando mi marca personal para ser de los mejores closers y
+                diseñadores web del país.
+              </p>
+
+              <div class="card__meta">
+                <span class="meta">📍 CABA · Colegiales</span>
+                <a class="link" href="#contacto">Hablemos →</a>
+              </div>
+            </div>
+
+            <div class="mini__nums">
+              <div class="num">
+                <div class="num__big">2+</div>
+                <div class="num__small">años closing</div>
+              </div>
+              <div class="num">
+                <div class="num__big">18</div>
+                <div class="num__small">años</div>
+              </div>
+              <div class="num">
+                <div class="num__big">ORT</div>
+                <div class="num__small">secundario</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos" class="section projects">
+      <div class="wrap">
+        <h2 class="h2">Proyectos con intención de cierre</h2>
+        <p class="sub">Problema → Solución → Resultado. Sin humo, con criterio.</p>
+
+        <div class="tabs">
+          <button class="tab is-active" type="button">TODO</button>
+          <button class="tab" type="button">LANDINGS</button>
+          <button class="tab" type="button">PRODUCTO</button>
+          <button class="tab" type="button">E-COMMERCE</button>
+        </div>
+
+        <article class="featured">
+          <div class="featured__left">
+            <div class="featured__tag">DESTACADO</div>
+            <h3 class="featured__t">Landing de conversión para marca digital</h3>
+            <p class="featured__p">
+              Objetivo: guiar al usuario a una acción clara (contacto / compra).
+            </p>
+
+            <div class="badges">
+              <span class="badge">UI STRATEGY</span>
+              <span class="badge">FRONTEND</span>
+              <span class="badge">MICROCOPY</span>
+            </div>
+          </div>
+
+          <a class="btn btn--primary" href="#">Ver caso</a>
+        </article>
+
+        <div class="grid2">
+          <article class="whitecard">
+            <h4 class="whitecard__t">Rediseño UI para app</h4>
+            <p class="whitecard__p">Simplificación del flujo + jerarquía + acciones claras.</p>
+            <p class="whitecard__p muted">Resultado: navegación más rápida y menos abandono.</p>
+            <a class="btn btn--tiny" href="#">Ver</a>
+          </article>
+
+          <article class="whitecard">
+            <h4 class="whitecard__t">E-commerce: checkout claro</h4>
+            <p class="whitecard__p">Menos pasos, microcopy y estados para confianza.</p>
+            <p class="whitecard__p muted">Resultado: más completados, menos dudas.</p>
+            <a class="btn btn--tiny" href="#">Ver</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="section contact">
+      <div class="wrap contact__grid">
+        <div class="contact__left">
+          <div class="kicker">CONTACTO</div>
+          <h2 class="h2big">Si querés que tu web<br/>empiece a vender, hablemos.</h2>
+          <p class="sub2">Me enfoco en claridad, jerarquía y acción. Sin vueltas.</p>
+
+          <form class="form" onsubmit="event.preventDefault(); alert('Listo, después lo conectamos con un form real.');">
+            <div class="form__title">Mensaje rápido</div>
+
+            <label class="field">
+              <span>Tu email</span>
+              <input type="email" placeholder="tu@mail.com" required>
+            </label>
+
+            <label class="field">
+              <span>¿Qué querés lograr?</span>
+              <input type="text" placeholder="Más leads, más ventas, menos dudas…" required>
+            </label>
+
+            <button class="btn btn--primary" type="submit">Enviar</button>
+
+            <div class="form__meta">
+              <span>Disponible</span><span class="sep">·</span>
+              <span>LinkedIn</span><span class="sep">·</span>
+              <span>Instagram</span><span class="sep">·</span>
+              <span>Email</span>
+            </div>
+          </form>
+        </div>
+
+        <aside class="contact__right">
+          <div class="box">
+            <div class="box__head">Qué te llevás</div>
+
+            <div class="item">
+              <span class="bDot"></span>
+              <div>
+                <div class="item__t">Claridad</div>
+                <div class="item__p">Usuario entiende qué hacer en segundos.</div>
+              </div>
+            </div>
+
+            <div class="item">
+              <span class="bDot bDot--v"></span>
+              <div>
+                <div class="item__t">Estructura</div>
+                <div class="item__p">Orden visual + jerarquía + CTA.</div>
+              </div>
+            </div>
+
+            <div class="item">
+              <span class="bDot"></span>
+              <div>
+                <div class="item__t">Acción</div>
+                <div class="item__p">Menos fricción, más intención.</div>
+              </div>
+            </div>
+
+            <button class="btn btn--ghost w100" type="button">Disponible para proyecto</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <span>© <span id="y"></span> Nicolás Isaak</span>
+        <span class="muted">UI + Frontend · Buenos Aires</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

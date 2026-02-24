@@ -1,0 +1,612 @@
+:root{
+  --bg:#070B12;
+  --text:rgba(255,255,255,.92);
+  --muted:rgba(255,255,255,.62);
+  --muted2:rgba(255,255,255,.42);
+
+  --stroke:rgba(255,255,255,.10);
+  --stroke2:rgba(255,255,255,.08);
+
+  --panel:rgba(255,255,255,.03);
+  --panel2:rgba(255,255,255,.05);
+
+  --blue:#2EE0FF;
+  --blue2:#1B7BFF;
+  --violet:#8B5CFF;
+
+  --shadow:0 26px 100px rgba(0,0,0,.55);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+
+/* =========================
+   TOPBAR
+========================= */
+.topbar{
+  position:sticky; top:0; z-index:50;
+  background:rgba(7,11,18,.62);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  backdrop-filter:blur(12px);
+}
+.topbar__inner{
+  height:70px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:min(1200px,92vw);
+  margin-inline:auto;
+}
+.brand{font-weight:900;font-size:18px}
+.nav{display:flex;gap:18px;align-items:center}
+.nav__link{font-size:13px;font-weight:700;color:rgba(255,255,255,.70)}
+.nav__link:hover{color:rgba(255,255,255,.92)}
+.nav__btn{
+  padding:10px 14px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.05);
+  font-weight:800;font-size:13px;
+}
+
+/* =========================
+   FRAME 1440x900 (Figma)
+========================= */
+.section{padding:24px 0}
+
+.frame .canvas{
+  position:relative;
+  width:1440px;
+  height:900px;
+  margin:0 auto;
+
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.10);
+  background:#070B12;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+
+/* Auto-scale si la ventana es más chica que el frame */
+@media (max-width: 1480px){
+  .frame .canvas{
+    transform-origin: top center;
+    transform: scale(calc((100vw - 24px) / 1440));
+  }
+  .section{padding:14px 0}
+}
+
+/* =========================
+   FONDO: GRID + VIÑETA + GLOW
+========================= */
+.gridbg{
+  position:absolute; inset:0;
+  pointer-events:none;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,.075) 0px,
+      rgba(255,255,255,.075) 1px,
+      transparent 1px,
+      transparent 70px
+    ),
+    repeating-linear-gradient(
+      to right,
+      rgba(255,255,255,.075) 0px,
+      rgba(255,255,255,.075) 1px,
+      transparent 1px,
+      transparent 90px
+    );
+  opacity:.18;
+}
+
+.frame .canvas::before{
+  content:"";
+  position:absolute; inset:-2px;
+  pointer-events:none;
+  background:
+    radial-gradient(1200px 700px at 50% 35%, rgba(8,12,18,0) 0%, rgba(7,11,18,.72) 70%, rgba(7,11,18,.92) 100%),
+    radial-gradient(900px 520px at 15% 20%, rgba(46,224,255,.10), transparent 60%),
+    radial-gradient(900px 520px at 80% 30%, rgba(27,123,255,.12), transparent 62%);
+}
+
+.glow{position:absolute; pointer-events:none; filter:blur(2px); opacity:.95}
+.glow--a{right:-220px; top:-160px; width:720px; height:520px;
+  background:
+    radial-gradient(60% 60% at 40% 40%, rgba(46,224,255,.22), transparent 70%),
+    radial-gradient(60% 60% at 70% 60%, rgba(27,123,255,.20), transparent 70%),
+    radial-gradient(60% 60% at 20% 70%, rgba(139,92,255,.14), transparent 72%);
+}
+.glow--b{right:-200px; top:-140px; width:700px; height:500px;
+  background:
+    radial-gradient(60% 60% at 50% 35%, rgba(27,123,255,.20), transparent 70%),
+    radial-gradient(60% 60% at 30% 60%, rgba(46,224,255,.14), transparent 72%);
+}
+.glow--c{right:-240px; top:-170px; width:760px; height:540px;
+  background:
+    radial-gradient(60% 60% at 45% 35%, rgba(27,123,255,.22), transparent 70%),
+    radial-gradient(60% 60% at 30% 60%, rgba(46,224,255,.14), transparent 72%);
+}
+.glow--d{right:-240px; top:-170px; width:760px; height:540px;
+  background:
+    radial-gradient(60% 60% at 45% 35%, rgba(27,123,255,.22), transparent 70%),
+    radial-gradient(60% 60% at 30% 60%, rgba(46,224,255,.14), transparent 72%);
+}
+.glow--e{right:-260px; top:-190px; width:820px; height:580px;
+  background:
+    radial-gradient(60% 60% at 45% 35%, rgba(27,123,255,.22), transparent 72%),
+    radial-gradient(60% 60% at 30% 65%, rgba(46,224,255,.14), transparent 74%);
+}
+
+/* =========================
+   BOTONES
+========================= */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.10);
+  padding:14px 22px;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.14px;
+}
+.btn.primary{
+  color:rgba(8,12,18,.92);
+  border-color:rgba(46,224,255,.35);
+  background:linear-gradient(135deg, rgba(46,224,255,.95), rgba(27,123,255,.65));
+  box-shadow:0 18px 60px rgba(27,123,255,.18), 0 0 26px rgba(46,224,255,.12);
+}
+.btn.ghost{background:rgba(255,255,255,.03)}
+.btn.dark{
+  background:rgba(8,12,18,.92);
+  color:#fff;
+  border-color:rgba(8,12,18,.60);
+}
+.btn.small{padding:12px 18px}
+.btn.tiny{padding:10px 14px;border-radius:14px;font-size:11px}
+.btn.full{width:100%}
+
+/* ======================================
+   SLIDE 1 - BIENVENIDA
+====================================== */
+.welcomeTop{
+  position:absolute;
+  top:72px;
+  left:70px;
+  right:70px;
+  display:grid;
+  grid-template-columns: 1fr 520px;
+  gap:52px;
+  align-items:start;
+}
+.welcomePill{
+  height:340px;
+  border-radius:78px;
+  background:linear-gradient(135deg, rgba(123,92,255,.92), rgba(46,224,255,.96));
+  box-shadow:0 34px 120px rgba(0,0,0,.35), 0 0 60px rgba(46,224,255,.12);
+  display:flex;
+  align-items:center;
+  padding:0 72px;
+}
+.welcomePill__txt{
+  font-size:170px;
+  line-height:1;
+  font-weight:900;
+  font-style:italic;
+  letter-spacing:-2.8px;
+  color:rgba(8,12,18,.92);
+}
+.welcomeBadge{
+  position:absolute;
+  top:44px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.16px;
+  padding:7px 16px;
+  border-radius:4px;
+  background:rgba(0,0,0,.50);
+  border:1px solid rgba(255,255,255,.10);
+  color:rgba(255,255,255,.85);
+  box-shadow:0 10px 28px rgba(0,0,0,.25);
+}
+.welcomeWhite{
+  height:250px;
+  border-radius:28px;
+  background:rgba(255,255,255,.95);
+  padding:36px 40px;
+  box-shadow:0 26px 70px rgba(0,0,0,.24);
+}
+.welcomeWhite__txt{
+  color:rgba(8,12,18,.92);
+  font-weight:900;
+  font-style:italic;
+  font-size:50px;
+  line-height:1.05;
+  letter-spacing:-1px;
+}
+.welcomeCenter{
+  position:absolute;
+  top:418px;
+  left:50%;
+  transform:translateX(-50%);
+}
+.welcomeName{
+  width:230px;
+  height:170px;
+  border-radius:18px;
+  background:rgba(255,255,255,.95);
+  color:rgba(8,12,18,.92);
+  font-weight:900;
+  font-style:italic;
+  font-size:34px;
+  line-height:1.1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 26px 70px rgba(0,0,0,.24);
+}
+.welcomeBottom{
+  position:absolute;
+  left:80px;
+  right:80px;
+  bottom:66px;
+  display:grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items:center;
+}
+.socialLeft, .socialRight{
+  display:flex;align-items:center;gap:18px;
+  font-weight:900;
+  font-style:italic;
+}
+.socialRight{justify-content:flex-end}
+.igIcon{
+  width:90px;height:90px;border-radius:22px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg, rgba(252,175,69,.90), rgba(193,53,132,.90));
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 20px 60px rgba(0,0,0,.28);
+}
+.inSquare{
+  width:112px;height:112px;
+  border-radius:10px;
+  display:grid;place-items:center;
+  background:rgba(0,119,181,.92);
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 24px 70px rgba(0,0,0,.30);
+  font-weight:900;
+  font-size:56px;
+  line-height:1;
+  color:#fff;
+}
+.socialTxt{
+  font-size:50px;
+  letter-spacing:-.8px;
+}
+
+/* ======================================
+   SLIDE 2 - SOBRE MI
+====================================== */
+.aboutTitle{
+  position:absolute;
+  top:68px;
+  left:90px;
+}
+.aboutTitle h2{
+  margin:0;
+  font-size:58px;
+  font-weight:900;
+}
+.under{
+  margin-top:12px;
+  width:110px;height:4px;border-radius:999px;
+  background:var(--blue);
+  box-shadow:0 0 18px rgba(46,224,255,.25);
+}
+.aboutGrid{
+  position:absolute;
+  top:178px;
+  left:90px;
+  right:90px;
+  bottom:80px;
+  display:grid;
+  grid-template-columns: 1.35fr .65fr;
+  gap:60px;
+  align-items:start;
+}
+.aboutName{font-weight:900;font-size:18px;margin-bottom:10px}
+.aboutSub{color:rgba(255,255,255,.55);font-size:16px;margin-bottom:24px}
+.aboutLines{
+  display:grid;
+  gap:18px;
+  color:rgba(255,255,255,.62);
+  font-size:16px;
+  line-height:1.65;
+}
+.aboutLoc{
+  margin-top:26px;
+  color:rgba(46,224,255,.92);
+  font-weight:900;
+  font-size:16px;
+}
+.aboutCard{
+  width:440px;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.03);
+  padding:32px;
+  margin-left:auto;
+  box-shadow:0 26px 80px rgba(0,0,0,.22);
+}
+.aboutCard .k{font-weight:900;font-size:48px}
+.aboutCard .s{color:rgba(255,255,255,.55);font-size:15px;margin-top:6px}
+.aboutCard .mt{margin-top:26px}
+
+/* ======================================
+   SLIDE 3 - HERO (ARREGLADO TAMAÑOS)
+   Lo que marcaste en rojo:
+   - miniNav más grande
+   - pill “frontend” más grande
+   - focusBox más grande y largo
+   - panel derecho (mock) mucho más grande
+====================================== */
+.miniNav{
+  position:absolute;
+  top:52px;
+  right:96px;
+  display:flex;
+  gap:26px;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.16px;
+  color:rgba(255,255,255,.45);
+}
+.miniNav a:hover{color:rgba(255,255,255,.72)}
+
+.heroGrid{
+  position:absolute;
+  top:130px;
+  left:96px;
+  right:96px;
+  bottom:96px;
+  display:grid;
+  grid-template-columns: 1fr 1.18fr; /* más ancho el lado derecho */
+  gap:40px;
+  align-items:center;
+}
+
+.heroPill{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.03);
+  padding:12px 16px;
+  font-size:11px;
+  font-weight:900;
+  color:rgba(255,255,255,.62);
+}
+.dot{width:8px;height:8px;border-radius:999px;background:rgba(46,224,255,.85);box-shadow:0 0 14px rgba(46,224,255,.35)}
+
+.heroH1{
+  margin:18px 0 10px;
+  font-size:82px;
+  line-height:1.01;
+  letter-spacing:-2px;
+  font-style:italic;
+  font-weight:900;
+}
+.heroUnder{
+  width:140px;
+  height:4px;
+  border-radius:999px;
+  background:var(--blue);
+  box-shadow:0 0 18px rgba(46,224,255,.22);
+  margin:18px 0 18px;
+}
+.heroP{
+  margin:0 0 26px;
+  color:rgba(255,255,255,.58);
+  font-size:15px;
+  line-height:1.65;
+}
+.heroBtns{display:flex;gap:16px;margin-bottom:22px}
+
+.focusBox{
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.03);
+  padding:18px 20px;
+  width:720px; /* bien largo como Figma */
+}
+.focusK{font-size:11px;font-weight:900;color:rgba(255,255,255,.55);margin-bottom:10px}
+.focusRow{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:rgba(255,255,255,.62)}
+
+/* Panel derecho GRANDE (sin transform scale) */
+.bigMock{
+  width:760px;          /* ↑ clave */
+  margin-left:auto;
+  border-radius:24px;
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.02);
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.bigMockTop{
+  display:flex;gap:8px;
+  padding:16px 18px;
+  background:rgba(255,255,255,.03);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.c{width:10px;height:10px;border-radius:999px}
+.c.r{background:#FF5E57}.c.y{background:#FFBD2E}.c.g{background:#28C840}
+
+.bigMockBody{padding:26px}
+.mLine{height:10px;border-radius:999px;background:rgba(255,255,255,.10);margin:14px 0}
+.w60{width:60%}.w70{width:70%}.w80{width:80%}.w85{width:85%}
+
+.mBtns{display:flex;gap:14px;margin:22px 0 22px}
+.mBtnGlow{height:38px;width:130px;border-radius:16px;background:linear-gradient(135deg, rgba(139,92,255,.95), rgba(46,224,255,.92));box-shadow:0 0 26px rgba(46,224,255,.12)}
+.mBtnGhost{height:38px;width:94px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03)}
+.miniStats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.miniStat{border-radius:20px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.03);padding:18px}
+.miniK{font-size:11px;letter-spacing:.14px;color:rgba(255,255,255,.48);font-weight:900}
+.miniT{margin-top:12px;font-weight:900;font-size:16px}
+.miniP{margin-top:8px;color:rgba(255,255,255,.62);font-size:13px;line-height:1.45}
+
+/* ======================================
+   SLIDE 4 - PROYECTOS
+====================================== */
+.projGrid{
+  position:absolute;
+  top:110px;
+  left:90px;
+  right:90px;
+  bottom:90px;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:38px;
+  align-items:start;
+}
+.projH2{
+  margin:0 0 14px;
+  font-size:62px;
+  font-weight:900;
+  font-style:italic;
+  letter-spacing:-1.4px;
+  line-height:1.03;
+}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tab{
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.03);
+  color:rgba(255,255,255,.68);
+  padding:8px 14px;border-radius:999px;
+  font-size:11px;font-weight:900;letter-spacing:.14px;
+}
+.tab.is-active{background:rgba(255,255,255,.92);color:rgba(8,12,18,.92)}
+.featured{display:flex;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.03);margin-bottom:14px}
+.bar{width:8px;background:linear-gradient(180deg, rgba(139,92,255,.95), rgba(46,224,255,.95))}
+.featuredBody{padding:18px}
+.tag{font-size:11px;font-weight:900;color:rgba(255,255,255,.52);margin-bottom:10px}
+.ft{font-weight:900;margin-bottom:8px}
+.fp{color:rgba(255,255,255,.62);font-size:12px;line-height:1.45;margin-bottom:12px}
+.whiteRow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.whiteCard{display:flex;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.18)}
+.wbar{width:6px;background:linear-gradient(180deg, rgba(139,92,255,.95), rgba(46,224,255,.85))}
+.wbar.cyan{background:linear-gradient(180deg, rgba(46,224,255,.95), rgba(27,123,255,.75))}
+.wbody{padding:16px}
+.wt{color:rgba(8,12,18,.92);font-weight:900;margin-bottom:8px}
+.wp{color:rgba(8,12,18,.72);font-size:12px;line-height:1.45;margin-bottom:6px}
+.wp.muted{color:rgba(8,12,18,.55)}
+.projMock{
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.02);
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  height:540px;
+}
+.projMockTop{display:flex;gap:8px;padding:14px 16px;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.06)}
+.projMockBody{padding:20px}
+.projSmallCards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.projSmall{border-radius:16px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.02);padding:14px;min-height:150px}
+.pst{font-weight:900;margin-bottom:8px}
+.psp{color:rgba(255,255,255,.62);font-size:12px;line-height:1.55}
+
+/* ======================================
+   SLIDE 5 - CONTACTO (panel derecho grande y abajo)
+====================================== */
+.contactGrid{
+  position:absolute;
+  top:92px;
+  left:70px;
+  right:70px;
+  bottom:70px;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:52px;
+  align-items:stretch;
+}
+.ck{font-size:11px;font-weight:900;letter-spacing:.14px;color:rgba(255,255,255,.45)}
+.ch{margin:12px 0 12px;font-size:76px;line-height:1.02;letter-spacing:-1.6px;font-weight:900;font-style:italic}
+.cp{margin:0 0 24px;color:rgba(255,255,255,.58);font-size:15px}
+
+.form{
+  border-radius:18px;border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.03);
+  padding:18px;
+}
+.formTitle{font-size:13px;font-weight:900;color:rgba(255,255,255,.65);margin-bottom:12px}
+.field{display:block;margin:12px 0}
+.field span{display:block;font-size:12px;color:rgba(255,255,255,.50);margin-bottom:8px;font-weight:800}
+.field input{
+  width:100%;height:48px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(7,11,18,.35);
+  color:rgba(255,255,255,.86);
+  padding:0 14px;
+  outline:none;
+}
+.field input::placeholder{color:rgba(255,255,255,.35)}
+.formMeta{margin-top:12px;font-size:11px;color:rgba(255,255,255,.45);display:flex;gap:8px;flex-wrap:wrap}
+.sep{opacity:.55}
+
+.takeBox{
+  border-radius:24px;
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.035);
+  padding:44px;
+
+  height:88%;
+  align-self:end;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+
+  backdrop-filter: blur(8px);
+  box-shadow:0 40px 120px rgba(0,0,0,.45), 0 0 80px rgba(46,224,255,.06);
+}
+.takeK{font-size:11px;font-weight:900;color:rgba(255,255,255,.55);margin-bottom:14px;letter-spacing:.14px}
+.takeItem{
+  display:flex;gap:14px;align-items:flex-start;
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.025);
+  padding:28px 30px;
+  margin:14px 0;
+}
+.bDot{width:10px;height:10px;border-radius:999px;margin-top:6px;background:rgba(46,224,255,.85);box-shadow:0 0 16px rgba(46,224,255,.25)}
+.bDot.v{background:rgba(139,92,255,.85);box-shadow:0 0 16px rgba(139,92,255,.22)}
+.takeT{font-weight:900;font-size:20px}
+.takeP{margin-top:6px;color:rgba(255,255,255,.60);font-size:14px;line-height:1.45}
+.avail{height:56px;font-size:13px;letter-spacing:.5px}
+
+/* =========================
+   FIX: el .wrap NO puede achicar los frames 1440
+========================= */
+.frame > .wrap{
+  width:1440px !important;
+  max-width:1440px !important;
+  padding:0 !important;
+}
+
+/* si la pantalla es menor, que el wrap acompañe */
+@media (max-width: 1480px){
+  .frame > .wrap{
+    width: calc(100vw - 20px) !important;
+    max-width: calc(100vw - 20px) !important;
+  }
+}
